@@ -1,0 +1,92 @@
+:root {
+  /* Palette sampled from the provided gradient pills */
+  --c1: #e6b800; /* amber */
+  --c2: #e03fa8; /* magenta */
+  --c3: #d44455; /* coral */
+  --c4: #0a85b5; /* teal */
+  --c5: #1536a0; /* indigo */
+  --c6: #0098e8; /* azure */
+  --c7: #dc2626; /* red */
+
+  --g1: linear-gradient(135deg, #e6b800 0%, #e67300 55%, #b83d00 100%);
+  --g2: linear-gradient(135deg, #e03fa8 0%, #8a2380 50%, #2a1050 100%);
+  --g3: linear-gradient(135deg, #d44455 0%, #9a3a6a 55%, #52208a 100%);
+  --g4: linear-gradient(135deg, #0a85b5 0%, #12508a 55%, #14286a 100%);
+  --g5: linear-gradient(135deg, #1536a0 0%, #34219a 50%, #44128a 100%);
+  --g6: linear-gradient(135deg, #0098e8 0%, #0066bb 55%, #003d99 100%);
+  --g7: linear-gradient(135deg, #dc2626 0%, #b00000 55%, #6a0000 100%);
+
+  --bg: #0d0d12;
+  --surface: #16161e;
+  --border: #272733;
+  --text: #f2f2f7;
+  --muted: #9a9ab0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 400px at 10% -10%, rgba(224, 63, 168, 0.18), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgba(0, 152, 232, 0.16), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.container { max-width: 960px; margin: 0 auto; padding: 40px 20px 80px; }
+
+.muted { color: var(--muted); margin: 2px 0 0; font-size: 0.9rem; }
+
+.hero { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hero h1 { margin: 0; font-size: 2rem; color: #ffffff; }
+.grad-text { background: linear-gradient(90deg, var(--c1), var(--c2), var(--c6)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+
+.empty { text-align: center; padding: 64px 16px; border: 1px dashed var(--border); border-radius: 20px; background: var(--surface); }
+
+.account { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; padding: 18px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 20px; }
+.account code { display: block; margin-top: 4px; font-size: 0.85rem; word-break: break-all; }
+.bal { text-align: right; }
+.bal strong { display: block; font-size: 1.4rem; margin-top: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.card-bar { height: 6px; }
+.card-body { padding: 20px; }
+.card-head { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.card-head h2 { margin: 0; font-size: 1.1rem; }
+.step { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; font-weight: 700; flex-shrink: 0; }
+
+.big { font-size: 1.8rem; font-weight: 700; margin-bottom: 14px; }
+
+.form { display: flex; flex-direction: column; gap: 10px; }
+input, textarea { width: 100%; background: #0f0f16; color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; font: inherit; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--c6); }
+
+.btn { border: 0; color: #fff; font-weight: 600; padding: 11px 18px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: transform 0.1s, opacity 0.2s; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.result { margin-top: 14px; padding: 10px 12px; border-radius: 12px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; word-break: break-word; }
+.result.ok { background: rgba(10, 133, 181, 0.14); border: 1px solid rgba(10, 133, 181, 0.5); }
+.result.error { background: rgba(220, 38, 38, 0.12); border: 1px solid rgba(220, 38, 38, 0.5); }
+.result a { color: var(--c6); }
+
+/* Wallet adapter button restyled to the palette */
+.wallet-adapter-button { background: var(--g2) !important; border-radius: 12px !important; font-family: inherit !important; font-weight: 600 !important; }
+.wallet-adapter-button:not([disabled]):hover { background: var(--g3) !important; }
+.wallet-adapter-modal-wrapper { background: var(--surface) !important; border: 1px solid var(--border); }
+.wallet-adapter-modal-list .wallet-adapter-button { background: #1d1d28 !important; }
+
+.hero-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.net-switch { display: flex; padding: 4px; gap: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.net-switch button { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; font-size: 0.85rem; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+.net-switch button.active { color: #fff; background: var(--g6); }
+.warn { margin-bottom: 18px; padding: 12px 14px; border-radius: 12px; background: rgba(220, 38, 38, 0.12); border: 1px solid rgba(220, 38, 38, 0.5); font-size: 0.9rem; }
+
+.footer { margin-top: 56px; text-align: center; color: var(--muted); font-size: 0.9rem; }
